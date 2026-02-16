@@ -24,6 +24,23 @@
 
 <!-- Step 2: Calculate and display the balances -->
 
+<%
+  users = User.all
+%>
+
+<h2>Balances</h2>
+<ul>
+<% for user in users %>
+  <%
+    coins_in = Transaction.where({"to_user_id" => user["id"]}).sum("amount")
+    coins_out = Transaction.where({"from_user_id" => user["id"]}).sum("amount")
+    user_balance = coins_in - coins_out
+  %>
+  <li>Balance for <%= user["name"] %>: <%= user_balance %> KC</li>
+<% end %>
+</ul>
+
+
 <!-- 
 Expected balances:
 Balance for Brian: 1348 KC
