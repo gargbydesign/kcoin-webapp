@@ -2,25 +2,33 @@
 
 <!-- Step 1: List all transactions, starting with the ICO -->
 
-<ol>
-<%
-  transactions = Transaction.all
-%>
 
-<% for transaction in transactions %>
+<table>
+  <tr>
+    <th>Amount</th>
+    <th>From</th>
+    <th>To</th>
+  </tr>
+  <%transactions = Transaction.all%>
+  <%for transaction in transactions %>
   <%
     from_user = User.find_by({"id" => transaction["from_user_id"]})
     to_user = User.find_by({"id" => transaction["to_user_id"]})
     amount = transaction["amount"]
   %>
-
-  <% if from_user != nil %>
-    <li><%= amount %> KC from <%= from_user["name"] %> to <%= to_user["name"] %></li>
-  <% else %>
-    <li>Initial coin offering: <%= amount %> to <%= to_user["name"] %></li>
+  <tr>
+    <% if from_user != nil %>
+      <td><%= amount %> KC</td>
+      <td><%= from_user["name"] %></td> 
+      <td>to <%= to_user["name"] %></td>
+   <% else %>
+      <td><%= amount %></td> 
+      <td>ICO</td>
+      <td><%= to_user["name"] %></td>
   <% end %>
+  </tr>
 <% end %>
-</ol>
+</table>
 
 <!-- Step 2: Calculate and display the balances -->
 
